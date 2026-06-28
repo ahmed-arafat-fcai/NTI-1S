@@ -14,6 +14,16 @@ st.markdown("""
         border: 1px solid #333;
         box-shadow: 0 4px 15px rgba(255, 140, 0, 0.2);
     }
+
+    /* المستطيل العلوي (Header Box) */
+    .top-header-box {
+        background: #121212;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid #ff8c00;
+        text-align: center;
+        margin-bottom: 25px;
+    }
     
     /* تصميم كروت النتائج */
     .result-card {
@@ -32,10 +42,11 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# دمج العنوان داخل الحاوية الرئيسية مباشرة بدون مساحات زائدة
+# البدء بالحاوية الرئيسية
 st.markdown("<div class='main-box'>", unsafe_allow_html=True)
-st.markdown("<h1 style='text-align: center; color: #ff8c00;'>🍔 Talabat Pro</h1>", unsafe_allow_html=True)
-st.write("---")
+
+# وضع العنوان داخل المستطيل العلوي مباشرة
+st.markdown("<div class='top-header-box'><h2 style='color: #ff8c00; margin: 0;'>🍔 Talabat Pro</h2></div>", unsafe_allow_html=True)
 
 customer_name = st.text_input("Full Name")
 order_amount = st.number_input("Order Amount (EGP)", min_value=0.0, step=10.0)
@@ -57,7 +68,6 @@ if st.button("🚀 Launch Calculation"):
     final_price = order_amount - discount_val
     
     st.write("---")
-    # عرض النتائج في كروت مخصصة
     r1, r2, r3 = st.columns(3)
     
     with r1:
