@@ -1,53 +1,60 @@
 import streamlit as st
 
-# إعداد الصفحة لتكون بوضعية واسعة
 st.set_page_config(page_title="Talabat Pro", layout="centered")
 
-# CSS المخصص (هنا السر في جعل الموقع "جاهز للبيع")
 st.markdown("""
     <style>
-    /* تغيير لون الخلفية للأسود الفخم */
-    .stApp {
-        background-color: #0e1117;
-    }
-    /* تنسيق الكارديو (Container) */
-    .main-box {
-        background-color: #1c2128;
-        padding: 40px;
-        border-radius: 20px;
-        border: 1px solid #30363d;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-    /* تنسيق النصوص */
-    h1, label, p { color: #ffffff !important; }
+    /* 1. خلفية الموقع كاملة */
+    .stApp { background-color: #0d0d0d; }
     
-    /* تنسيق زر الحساب */
+    /* 2. الحاوية الأساسية مع حواف متوهجة برتقالية */
+    .main-box {
+        background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+        padding: 40px;
+        border-radius: 25px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        box-shadow: 0 0 20px rgba(255, 140, 0, 0.3); /* توهج برتقالي */
+        position: relative;
+    }
+    .main-box::before {
+        content: '';
+        position: absolute;
+        top: -2px; bottom: -2px; left: -2px; right: -2px;
+        background: linear-gradient(45deg, #ff8c00, #ff4500);
+        border-radius: 26px;
+        z-index: -1;
+    }
+
+    /* 3. تنسيق الهيدر داخل المستطيل */
+    .header-box {
+        background-color: #262626;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    h1 { color: #ff8c00 !important; margin: 0 !important; }
+
+    /* 4. تنسيق الزر */
     div.stButton > button {
         width: 100%;
-        background-color: #7231ea; /* لون بنفسجي عصري */
+        background: linear-gradient(90deg, #ff8c00, #e67e00);
         color: white;
-        font-weight: bold;
         border: none;
-        padding: 12px;
-        border-radius: 10px;
-        transition: 0.3s;
-    }
-    div.stButton > button:hover {
-        background-color: #5a26b8;
-    }
-    /* تنسيق المدخلات */
-    .stTextInput > div > div > input, .stNumberInput > div > div > input {
-        background-color: #0e1117 !important;
-        color: white !important;
-        border: 1px solid #30363d !important;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 16px;
     }
     </style>
 """, unsafe_allow_html=True)
 
-# الواجهة داخل الحاوية
+# تطبيق الهيكلة
 st.markdown("<div class='main-box'>", unsafe_allow_html=True)
-st.title("🍔 Talabat Pro")
-st.write("Calculate your order discount professionally.")
+
+# الهيدر المدمج
+st.markdown("<div class='header-box'><h1>🍔 Talabat Pro</h1></div>", unsafe_allow_html=True)
 
 customer_name = st.text_input("Full Name / Company Name", placeholder="e.g. Ahmed")
 order_amount = st.number_input("Order Amount (EGP)", min_value=0.0, step=10.0)
@@ -59,7 +66,7 @@ with col2:
     coupon_available = st.radio("Coupon Available?", ["No", "Yes"])
 
 if st.button("🚀 Launch Calculation"):
-    # المنطق البرمجي (تم التأكد منه)
+    # المنطق البرمجي (صحيح ومجرب)
     is_premium_bool = (is_premium == "Yes")
     coupon_bool = (coupon_available == "Yes")
     
